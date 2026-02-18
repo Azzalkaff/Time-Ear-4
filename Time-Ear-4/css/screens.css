@@ -1,0 +1,796 @@
+
+    /* ═══════════════════════════════════
+       SCREEN A — IGNITION
+    ═══════════════════════════════════ */
+    #screen-ignition {
+      justify-content: center;
+      gap: var(--space-lg);
+    }
+
+    .ignition-logo {
+      text-align: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .logo-mark {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      opacity: 0.7;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .logo-title {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      background: linear-gradient(135deg, var(--color-on-surface) 40%, var(--color-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .ignition-prompt {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--color-on-surface);
+      margin-bottom: var(--space-sm);
+      padding: 0 var(--space-md);
+    }
+
+    .placeholder-hint {
+      position: absolute;
+      left: var(--space-lg);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-on-surface-muted);
+      font-size: var(--text-title-size);
+      font-weight: 400;
+      pointer-events: none;
+      transition: opacity var(--dur-slow) var(--ease-std);
+    }
+
+    /* Mission card */
+    .mission-card {
+      width: 100%;
+      background: linear-gradient(135deg, var(--color-surface-2), var(--color-surface-1));
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-primary);
+      padding: var(--space-xl);
+      text-align: center;
+      box-shadow: var(--glow-primary);
+      animation: card-appear var(--dur-emphasis) var(--ease-emph);
+    }
+
+    @keyframes card-appear {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .mission-card__icon {
+      font-size: 40px;
+      margin-bottom: var(--space-md);
+      display: block;
+      animation: icon-pop var(--dur-emphasis) var(--ease-bounce);
+    }
+
+    @keyframes icon-pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .mission-card__text {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-size);
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-md);
+      line-height: 1.3;
+    }
+
+    .mission-card__meta {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .mission-card__actions {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+      padding: 0 var(--space-md);
+    }
+
+    .suggestion-chip {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--color-on-surface-muted);
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease-std);
+      white-space: nowrap;
+    }
+
+    .suggestion-chip:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: var(--color-primary-dim);
+    }
+
+    /* ═══════════════════════════════════
+       SCREEN B — FLOW COCKPIT
+    ═══════════════════════════════════ */
+    #screen-cockpit {
+      gap: var(--space-lg);
+    }
+
+    .cockpit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* SVG Timer */
+    .timer-container {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      flex-shrink: 0;
+    }
+
+    .timer-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-bg-circle {
+      fill: none;
+      stroke: var(--color-surface-3);
+      stroke-width: 10;
+    }
+
+    .timer-progress-circle {
+      fill: none;
+      stroke: var(--color-primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 628.3; /* 2 * π * 100 */
+      transition: stroke-dashoffset 1s linear, stroke var(--dur-std) var(--ease-std);
+      filter: drop-shadow(0 0 8px var(--color-primary));
+    }
+
+    .timer-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .timer-elapsed {
+      font-family: var(--font-mono);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--color-on-surface);
+      opacity: 0.85;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .timer-label-text {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-on-surface-muted);
+    }
+
+    .timer-active .timer-progress-circle {
+      animation: timer-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes timer-pulse {
+      0%, 100% { filter: drop-shadow(0 0 6px var(--color-primary)); }
+      50%       { filter: drop-shadow(0 0 16px var(--color-primary)); }
+    }
+
+    .timer-paused .timer-progress-circle {
+      stroke: var(--color-on-surface-muted);
+      animation: none;
+    }
+
+    /* ═══════════════════════════════════
+       MD3 FLOW COCKPIT (REDESIGNED)
+    ═══════════════════════════════════ */
+    
+    /* Wrapper Utama Layout */
+    .cockpit-controls-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 16px; /* Jarak antar elemen */
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* 1. STATS ROW (Baris Atas: XP & Level) */
+    .md3-stats-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+    
+    .md3-stat-pill {
+      flex: 1;
+      background: var(--color-surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+    }
+    
+    .md3-stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-on-surface-muted);
+      margin-bottom: 4px;
+    }
+    
+    .md3-stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    /* 2. MEDIA CARD (Kartu Besar Tengah) */
+    .md3-media-card {
+      background: var(--color-surface-2);
+      border-radius: 24px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    .md3-media-card.active {
+      border-color: var(--color-primary-dim);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+
+    /* Header: Wave di Kiri + Judul di Kanan */
+    .media-header-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* Wave Box (Kotak Kecil Animasi) */
+    .mini-wave-box {
+      width: 48px;
+      height: 48px;
+      background: var(--color-surface-3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    
+    .md3-media-card.active .mini-wave-box {
+      background: var(--color-primary-dim);
+    }
+
+    .wave-bar-mini {
+      width: 4px;
+      background: var(--color-on-surface-muted);
+      border-radius: 2px;
+      height: 8px;
+      transition: all 0.2s;
+    }
+
+    .md3-media-card.active .wave-bar-mini {
+      background: var(--color-primary); /* Warna Hijau/Primary */
+      animation: wave-mini-dance 0.8s ease-in-out infinite;
+    }
+
+    /* UPDATED: Randomize duration & delay for dynamic effect */
+    /* Delay animasi agar gelombang variatif */
+    .wave-bar-mini:nth-child(1) { animation-delay: 0.0s; }
+    .wave-bar-mini:nth-child(2) { animation-delay: 0.8s; }
+    .wave-bar-mini:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar-mini:nth-child(4) { animation-delay: 0.6s; }
+
+    @keyframes wave-mini-dance {
+      0%, 100% { height: 8px; }
+      50% { height: 24px; }
+    }
+
+    /* Info Judul Lagu */
+    .media-info {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .media-title-large {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      line-height: 1.2;
+      /* UPDATED: Masking untuk efek fade di kiri kanan */
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+
+    /* Container untuk teks yang berjalan */
+    .marquee-wrapper {
+      display: inline-block;
+      padding-left: 0;
+      animation: marquee-scroll 12s linear infinite;
+    }
+    
+    /* Pause saat hover agar user bisa baca */
+    .media-info:hover .marquee-wrapper {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(0); } /* Diam sebentar di awal */
+      100% { transform: translateX(-50%); } /* Geser ke kiri */
+    }
+    
+    .media-subtitle {
+      font-size: 12px;
+      color: var(--color-on-surface-muted);
+      margin-top: 4px;
+    }
+
+    /* Baris Kontrol Volume & Source */
+    .media-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--color-surface-1);
+      padding: 8px 12px;
+      border-radius: 100px;
+    }
+
+    .audio-select-clean {
+      background: transparent;
+      border: none;
+      color: var(--color-on-surface);
+      font-size: 12px;
+      font-weight: 600;
+      padding-right: 4px;
+      cursor: pointer;
+      outline: none;
+    }
+    .audio-select-clean option { background: var(--color-surface-1); }
+
+    .volume-slider-md3 {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    /* 3. ACTION BUTTONS (Tombol Play & Stop) */
+    .md3-actions-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-fab-large {
+      height: 64px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn-fab-primary {
+      flex: 2; /* Tombol Play lebih lebar */
+      background: var(--color-primary);
+      color: #0e0e12;
+      box-shadow: 0 4px 12px rgba(199, 252, 134, 0.3);
+    }
+    .btn-fab-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(199, 252, 134, 0.5); }
+    
+    .btn-fab-danger {
+      flex: 1; /* Tombol Stop lebih kecil */
+      background: var(--color-surface-2);
+      color: var(--color-error);
+      border: 1px solid var(--color-error);
+    }
+    .btn-fab-danger:hover { background: rgba(255, 107, 107, 0.1); }
+
+    /* ═══════════════════════════════════
+       SCREEN C — BENTO (CONSTELLATION MAP)
+    ═══════════════════════════════════ */
+    #screen-bento {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden; /* Penting agar canvas tidak scroll window */
+      padding: 0;
+    }
+
+    .bento-toolbar {
+      position: absolute;
+      bottom: 100px; /* Di atas navigasi utama */
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-surface-1);
+      padding: 6px;
+      border-radius: 999px; /* Pill shape */
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-lg);
+      width: 90%;
+      max-width: 500px;
+      pointer-events: all;
+      transition: transform 0.2s ease;
+    }
+  
+    .bento-canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      /* Dot Grid Pattern untuk orientasi spasial */
+      background-color: var(--color-surface-0);
+      background-image: radial-gradient(var(--color-surface-3) 1px, transparent 1px);
+      background-size: 24px 24px; /* Ukuran grid */
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+    .bento-canvas-wrapper:active { cursor: grabbing; }
+
+    /* SVG Lines Layer */
+    .connections-layer {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .connection-line {
+      stroke: var(--color-border);
+      stroke-width: 2px;
+      transition: stroke 0.3s;
+    }
+    .connection-line.active { stroke: var(--color-primary); }
+
+    /* Nodes */
+    .mind-node {
+      position: absolute;
+      /* Ubah jadi Pill Shape ala MD3 Chips */
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: 16px; 
+      padding: 10px 16px;
+      min-width: 100px;
+      max-width: 240px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 10;
+      transform: translate(-50%, -50%);
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.1s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .mind-node:hover {
+      z-index: 10;
+      border-color: var(--color-on-surface-muted);
+    }
+
+    /* A11Y: Keyboard Focus State */
+    .mind-node:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 4px;
+      z-index: 50;
+      box-shadow: 0 0 0 4px rgba(199, 252, 134, 0.2); /* Ring glow */
+    }
+
+    /* Pastikan tombol di dalam node juga bisa diakses */
+    .tile-action-btn:focus-visible,
+    .mind-node button:focus-visible {
+      outline: 2px solid var(--color-secondary);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .mind-node.dragging {
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      opacity: 0.9;
+    }
+
+    /* Node Types */
+    .mind-node.is-sun {
+      background: linear-gradient(135deg, var(--color-surface-2), var(--color-surface-1));
+      border: 2px solid var(--color-primary);
+      border-radius: 24px;
+      padding: 20px 24px;
+      width: auto;
+      min-width: 200px;
+      text-align: center;
+      z-index: 5;
+      box-shadow: 0 0 30px rgba(199, 252, 134, 0.15); /* Glow effect */
+    }
+    
+    .mind-node.is-sun .node-text {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--color-primary);
+    }
+
+    .mind-node.is-focus {
+        border-color: var(--color-secondary);
+        box-shadow: 0 0 15px rgba(3, 218, 198, 0.2);
+    }
+
+    .mind-node.completed {
+        opacity: 0.5;
+        background: var(--color-surface-1);
+    }
+    .mind-node.completed .node-text { text-decoration: line-through; }
+
+    .node-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .node-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-on-surface-muted);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .node-text {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      pointer-events: none; /* Agar drag area luas */
+    }
+
+    .node-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 4px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    
+    .mind-node:hover .node-actions { opacity: 1; }
+    
+    /* Mode Penghubung (Link Mode) */
+    .mind-node.link-mode-active {
+        border-style: dashed;
+        cursor: crosshair;
+    }
+
+     /* ═══════════════════════════════════
+   REFACTORED INLINE STYLES (SoC FIX)
+═══════════════════════════════════ */
+
+/* Untuk Input Misi Utama di Ignition */
+.input-hero {
+  height: 72px;
+  font-size: 24px; /* Menyesuaikan agar proporsional */
+}
+@media (min-width: 1024px) {
+  .input-hero { height: 90px; font-size: 32px; }
+}
+
+/* Untuk Input Menit Custom (Time Chip) */
+
+
+.time-chip-label {
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+/* Untuk Garis Pembatas di Bento Toolbar */
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--color-border);
+}
+
+/* Untuk Input Tag/Node di Bento Toolbar */
+.bento-tag-list {
+  padding: 0 8px 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bento-tag-btn {
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bento-composer-wrapper {
+  width: 100%;
+}
+
+.bento-input-field {
+  font-size: 15px;
+}
+
+.bento-add-btn {
+  width: 40px; /* Sedikit diperbesar untuk desktop click-area */
+  height: 40px;
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* Desktop Hover Effect */
+@media (hover: hover) {
+  .bento-add-btn:hover {
+    transform: scale(1.15) rotate(90deg); /* Putaran halus untuk fun factor */
+    background-color: var(--color-primary);
+    box-shadow: 0 0 15px var(--color-primary-dim);
+    color: #000; /* Kontras teks saat hover */
+  }
+  
+  .bento-add-btn:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Untuk Slider Volume di Settings */
+.settings-volume-wrapper {
+  flex: 1;
+}
+
+.settings-volume-slider {
+  width: 100px;
+}
+
+.settings-volume-text {
+  min-width: 36px;
+}
+
+/* Untuk YouTube Audio Input */
+.youtube-input-row {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.youtube-input-field {
+  flex: 1;
+}
+
+
+.youtube-error-msg {
+  color: var(--color-error);
+  margin-top: var(--space-xs);
+}
+
+.youtube-info-wrapper {
+  flex: 1;
+}
+
+
+.receipt-actions {
+  margin-bottom: var(--space-md);
+}
+
+/* ═══════════════════════════════════
+       DESKTOP OVERRIDES (SCREENS ONLY)
+       Media Query > 1024px
+    ═══════════════════════════════════ */
+    @media (min-width: 1024px) {
+      /* 1. Tweak: Ignition Screen */
+      #screen-ignition {
+        justify-content: center;
+      }
+      .ignition-prompt { font-size: 32px; margin-bottom: var(--space-xl); }
+      /* Override class input-hero yang ada di refactored styles */
+      .input-hero { height: 90px; font-size: 32px; }
+
+      /* 2. Tweak: Cockpit (Flow) - Split Layout */
+      #screen-cockpit {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: min-content 1fr; 
+        gap: var(--space-md); 
+        align-content: center;
+        align-items: center; 
+        height: 100%;
+      }
+      
+      .cockpit-header, .cockpit-mission-label { grid-column: span 2; }
+      
+      .timer-container {
+        width: 380px;
+        height: 380px;
+        margin: 0 auto;
+        align-self: center;
+      }
+      .timer-elapsed { font-size: 80px; }
+
+      .cockpit-controls-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--space-xl);
+      }
+
+      /* 3. Tweak: Bento Grid */
+      #screen-bento {
+        padding-top: var(--space-2xl);
+      }
+      .task-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-md);
+      }
+      .task-tile.wide { grid-column: span 2; }
+    }

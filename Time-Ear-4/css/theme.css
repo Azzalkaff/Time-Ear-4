@@ -1,0 +1,148 @@
+ /* ═══════════════════════════════════
+       DESIGN TOKENS — DARK (DEFAULT)
+    ═══════════════════════════════════ */
+    :root {
+      --color-primary:            #c7fc86;
+      --color-primary-dim:        rgba(199, 252, 134, 0.15);
+      --color-secondary:          #03DAC6;
+      --color-tertiary:           #FFB74D;
+      --color-surface-0:          #0e0e12;
+      --color-surface-1:          #18181f;
+      --color-surface-2:          #242430;
+      --color-surface-3:          #2e2e3d;
+      --color-on-surface:         #eeeef5;
+      --color-on-surface-muted:   #888898;
+      --color-error:              #FF6B6B;
+      --color-success:            #03DAC6;
+      --color-border:             rgba(255,255,255,0.07);
+
+      --font-display: 'Rajdhani', 'JetBrains Mono', monospace;
+      --font-mono:    'JetBrains Mono', monospace;
+      --font-body:    'Nunito', sans-serif;
+
+      --text-display-size:   48px;
+      --text-headline-size:  28px;
+      --text-title-size:     20px;
+      --text-body-size:      15px;
+      --text-caption-size:   13px;
+      --text-label-size:     11px;
+
+      --space-xs:  4px;
+      --space-sm:  8px;
+      --space-md:  16px;
+      --space-lg:  24px;
+      --space-xl:  32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+
+      --radius-sm:   4px;
+      --radius-md:   10px;
+      --radius-lg:   18px;
+      --radius-xl:   28px;
+      --radius-pill: 9999px;
+
+      --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md:  0 4px 12px rgba(0,0,0,0.5);
+      --shadow-lg:  0 12px 32px rgba(0,0,0,0.6);
+      --glow-primary: 0 0 24px rgba(187,134,252,0.35);
+      --glow-secondary: 0 0 24px rgba(3,218,198,0.35);
+
+      --dur-instant:    80ms;
+      --dur-fast:       180ms;
+      --dur-std:        300ms;
+      --dur-emphasis:   420ms;
+      --dur-slow:       600ms;
+
+      --ease-std:     cubic-bezier(0.4, 0.0, 0.2, 1);
+      --ease-decel:   cubic-bezier(0.0, 0.0, 0.2, 1);
+      --ease-bounce:  cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      --ease-emph:    cubic-bezier(0.2, 0.0, 0, 1);
+    }
+
+    [data-theme="light"] {
+      --color-primary:          #4c8ffc;
+      --color-primary-dim:      rgba(76, 143, 252,0.25);
+      --color-secondary:        #018786;
+      --color-tertiary:         #F57C00;
+      --color-surface-0:        #f5f5fa;
+      --color-surface-1:        #ffffff;
+      --color-surface-2:        #ededf5;
+      --color-surface-3:        #e0e0ec;
+      --color-on-surface:       #111118;
+      --color-on-surface-muted: #666676;
+      --color-border:           rgba(0,0,0,0.08);
+      --glow-primary: 0 0 20px rgba(98,0,238,0.2);
+      --glow-secondary: 0 0 20px rgba(1,135,134,0.2);
+    }
+
+    [data-theme="cyberpunk"] {
+      --color-primary:          #00FFFF;
+      --color-primary-dim:      rgba(0,255,255,0.12);
+      --color-secondary:        #FF00FF;
+      --color-tertiary:         #FFFF00;
+      --color-surface-0:        #070710;
+      --color-surface-1:        #0f0f1e;
+      --color-surface-2:        #16162a;
+      --color-surface-3:        #1e1e38;
+      --color-on-surface:       #f0f0ff;
+      --color-on-surface-muted: #7070a0;
+      --color-border:           rgba(0,255,255,0.12);
+      --glow-primary: 0 0 30px rgba(0,255,255,0.5);
+      --glow-secondary: 0 0 30px rgba(255,0,255,0.5);
+    }
+
+    /* typography presets */
+    [data-typography="cozy"] {
+      --font-display: 'Quicksand', sans-serif;
+      --font-body:    'Quicksand', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+    [data-typography="futurist"] {
+      --font-display: 'JetBrains Mono', monospace;
+      --font-body:    'Nunito', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --dur-instant: 50ms; --dur-fast: 50ms;
+        --dur-std: 50ms; --dur-emphasis: 50ms; --dur-slow: 50ms;
+      }
+    }
+    [data-motion="reduced"] {
+      --dur-instant: 50ms; --dur-fast: 50ms;
+      --dur-std: 50ms; --dur-emphasis: 50ms; --dur-slow: 50ms;
+    }
+
+    /* ═══════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════ */
+
+    /* Fix untuk Alpine.js flicker */
+    [x-cloak] { display: none !important; }
+  
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--color-surface-0);
+      color: var(--color-on-surface);
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: 1.6;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
